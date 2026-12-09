@@ -83,6 +83,11 @@ Optional. Put `e2e-dashboard.config.json` next to your `playwright.config.ts`:
   "command": ["npx", "playwright", "test"],
   "specPattern": "*.spec.[jt]s",
   "ignoreDirs": ["fixtures"],
+  "groupDepth": 1,
+  "groups": [
+    { "match": "^tests/api/", "name": "api" },
+    { "match": "^features/([^/]+)/", "name": "feature: \\1" }
+  ],
   "keepBodiesDays": 30,
   "projects": [
     { "match": "^regression/", "project": "regression" },
@@ -102,6 +107,8 @@ Optional. Put `e2e-dashboard.config.json` next to your `playwright.config.ts`:
 | `command` | `npx playwright test` | How the dashboard starts a run. |
 | `specPattern` | `*.spec.[jt]s` | Which files the scripts list shows. |
 | `ignoreDirs` | — | Extra folders to skip when listing specs. |
+| `groupDepth` | `1` | How many leading folders name a spec's sidebar group: `1` groups `tests/api/users.spec.ts` under `tests`, `2` under `tests/api`. Specs at the top level go under `(root)`. |
+| `groups` | — | Named groups by path regex, checked in order before `groupDepth`. `name` can use the match's capture groups (`\1`; write `\\1` inside the JSON string). |
 | `keepBodiesDays` | `30` | Request and response bodies older than this are cleared; the rest of the history stays. |
 | `projects` | — | Which Playwright project to run a file under, by path regex. Without a match, the file runs under every project that includes it. |
 | `envFromHost` | — | Names the environment of a run from its `baseURL` host. Localhost is `local`; anything else defaults to the host name. |
