@@ -5,15 +5,34 @@
   "license": "MIT",
   "author": "John James Libron",
   "repository": "github:johnlibron/e2e-dashboard",
-  "keywords": ["playwright", "e2e", "testing", "reporter", "dashboard", "sqlite"],
-  "engines": { "node": ">=22.5", "python": ">=3.9" },
-  "files": ["src", "dashboard", "README.md", "LICENSE"],
+  "keywords": [
+    "playwright",
+    "e2e",
+    "testing",
+    "reporter",
+    "dashboard",
+    "sqlite"
+  ],
+  "engines": {
+    "node": ">=22.5",
+    "python": ">=3.9"
+  },
+  "files": [
+    "src",
+    "dashboard",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "demo": "playwright test --config example/playwright.config.ts",
-    "dashboard": "python3 dashboard/serve.py --root example"
+    "demo": "playwright test",
+    "dashboard": "python3 dashboard/serve.py --root .",
+    "demo:ui": "playwright test --ui",
+    "report": "playwright show-report"
   },
-  "peerDependencies": { "@playwright/test": ">=1.40" },
+  "peerDependencies": {
+    "@playwright/test": ">=1.40"
+  },
   "devDependencies": {
     "@playwright/test": "^1.55.0",
     "@types/node": "^22.0.0",

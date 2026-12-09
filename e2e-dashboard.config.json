@@ -1,0 +1,6 @@
+{
+  "title": "Demo suite",
+  "ignoreDirs": ["src", "dashboard"],
+  "projects": [{ "match": "^example/", "project": "demo" }],
+  "groups": [{ "match": "^example/", "name": "demo" }]
+}
