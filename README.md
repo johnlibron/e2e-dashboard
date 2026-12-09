@@ -37,6 +37,10 @@ npm run demo        # runs two tests against a fake shop; one fails on purpose
 npm run dashboard   # http://127.0.0.1:8765
 ```
 
+The demo is an ordinary Playwright project (`demo`) configured at the repo root, so the usual Playwright tools
+work on it too: `npx playwright test --ui` (or `npm run demo:ui`) for UI mode, and `npm run report` for
+Playwright's own HTML report. Its tests live in `example/tests/`.
+
 ## Adding it to your suite
 
 **1. Record runs** — add the reporter next to your existing ones in `playwright.config.ts`:
