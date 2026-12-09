@@ -1,0 +1,4 @@
+{
+  "title": "Demo suite",
+  "projects": [{ "match": "^tests/", "project": "demo" }]
+}
