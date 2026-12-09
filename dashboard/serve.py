@@ -97,8 +97,14 @@ def fmt_at(iso):
 
 
 def suite_of(rel):
-    parts = rel.split("/")
-    return parts[0] if len(parts) > 1 else "(root)"
+    """Sidebar group for a spec: the first matching "groups" rule, else its first `groupDepth` folders."""
+    for rule in CFG.get("groups", []):
+        m = re.search(rule["match"], rel)
+        if m:
+            return m.expand(rule["name"])
+    folders = rel.split("/")[:-1]
+    depth = max(int(CFG.get("groupDepth", 1)), 1)
+    return "/".join(folders[:depth]) if folders else "(root)"
 
 
 def list_specs():
