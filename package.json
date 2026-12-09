@@ -1,0 +1,22 @@
+{
+  "name": "e2e-dashboard",
+  "version": "0.1.0",
+  "description": "A local, zero-dependency run history and debugging dashboard for Playwright test suites.",
+  "license": "MIT",
+  "author": "John James Libron",
+  "repository": "github:johnlibron/e2e-dashboard",
+  "keywords": ["playwright", "e2e", "testing", "reporter", "dashboard", "sqlite"],
+  "engines": { "node": ">=22.5", "python": ">=3.9" },
+  "files": ["src", "dashboard", "README.md", "LICENSE"],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "demo": "playwright test --config example/playwright.config.ts",
+    "dashboard": "python3 dashboard/serve.py --root example"
+  },
+  "peerDependencies": { "@playwright/test": ">=1.40" },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
